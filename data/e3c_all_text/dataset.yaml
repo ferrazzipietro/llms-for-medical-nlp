@@ -1,0 +1,21 @@
+name: E3C
+source: https://huggingface.co/datasets/ferrazzipietro/e3c
+tasks: [ner, re]
+languages: [es, en, it]
+annotation_level: document
+columns:
+  document_id: 
+    type: string
+    description: The unique identifier of the document
+  item: 
+    type: string
+    description: The crf item that the model needs to fill in
+  ground_truth: 
+    type: string
+    description: The ground truth for the crf item
+  clinical_note: 
+    type: string
+    description: The clinical note
+  task: 
+    type: string
+    description: The task that the model needs to perform, one between 'diagnosis', 'rml' or 'history'

@@ -1,0 +1,28 @@
+name: E3C
+source: https://huggingface.co/datasets/ferrazzipietro/e3c
+tasks: [ner, re]
+languages: [es, en, it]
+annotation_level: document
+columns:
+  original_id:
+    type: string
+    description: The unique identifier of the document
+  text:
+    type: string
+    description: The text of the document
+  passages:
+    type: list
+    description: The list of passages in the document
+  entities:
+    type: list
+    description: The list of entities in the document. Each entity is a dictionary with the following keys:
+      - id, the unique identifier of the entity 
+      - type, the type of the entity (e.g., CLENTITY; BODYPART, ACTOR, EVENT, TIMEX3 etc.)
+      - text, the text of the entity
+      - offsets, a list of offsets in the text where the entity is located
+      ... others keys may be present depending on the type of entity
+  relations: The list of relations in the document. Each relation is a dictionary with the following keys:
+    - id, the unique identifier of the relation
+    - type, the type of the relation (e.g., RMLPERTAINSTOLink, EVENTTLINKLink, None)
+    - concept_1, the unique identifier of the first concept in the relation
+    - concept_2, the unique identifier of the second concept in the relation

@@ -1,0 +1,43 @@
+name: MEDEXPQA
+source: https://huggingface.co/datasets/HiTZ/MedExpQA/viewer/it?views%5B%5D=it_train&row=4
+tasks: [qa]
+languages: [es, en, it]
+annotation_level: question
+columns: 
+ options:
+    type: dict
+    description: A dictionary of the possible answers. The key is the id of the answer and the value is the text of the answer.
+ correct_option: 
+   type: int
+   description: The id of the correct answer to the question.
+ full_question:
+    type: str
+    description: The question to be answered.
+ explanations:
+    type: str
+    description: Manual annotation explaining each option-answer, linking to a textual span.
+ full_answer:
+    type: str
+    description: Full commented explanation
+ type:
+    type: str
+    description: medical speciality.
+ full_answer_no_ref:
+    type: str
+    description: Full answer without reference to the correct answer
+ question_id_specific: 
+    type: int 
+    description: id given to the original exam published by the Spanish Ministry of Health.
+ id: 
+    type: int
+    description: unique doc identifier.
+ lang:
+    type: str
+    description: language of the question.
+ year:
+    type: int
+    description: year of the exam.
+ rag:
+    type: str
+    description: 32 snippets extracted from the MedCorp corpus using the combination of clinical case and options as a query during the retrieval process. These 32 snippets are the resulting RRF combination of 32 separately retrieved snippets using BM25 and MedCPT.
+   

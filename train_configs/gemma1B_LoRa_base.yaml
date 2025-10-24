@@ -1,0 +1,62 @@
+#Training args
+model_name_or_path: google/gemma-3-1b-pt
+tasks: ['e3c_2023_ner_it_clinicalentites', 'e3c_2023_ner_it_bodyparts', 'pharmaer_2025_ner_it_drugs', 'pharmaer_2025_ner_it_diseases', 'pharmaer_2025_ner_it_anatomicalparts', 'pharmaer_2025_ner_it_symptoms', 'cardioccc_2024_ner_it_medications', 'e3c_2023_crf_it_diagnosis', 'e3c_2023_crf_it_history', 'e3c_2023_crf_it_rml', 'medexpqa_2024_qa_it_basic', 'medexpqa_2024_qa_it_expertcontext', 'e3c_2023_re_it_pertainsto', 'casimedicos_2024_arglong_it_simply']
+use_lora: true
+quantization: null
+gradient_checkpointing: true
+force_auto_device_map: false
+use_flash_attention: true
+deepspeed: train_configs/deepspeed_zero3.json
+
+output_dir: models/gemma-3-1b-pt_10epochs_it
+overwrite_output_dir: true
+load_best_model_at_end: false
+metric_for_best_model: eval_loss
+greater_is_better: false
+save_strategy: "epoch"
+save_only_model: true
+save_total_limit: 1
+
+# evaluation
+do_train: true
+do_eval: true
+do_predict: false
+eval_strategy : "epoch"
+
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 16
+gradient_accumulation_steps: 2
+
+# optimizer settings
+optim: adamw_torch
+learning_rate: 0.0005
+weight_decay: 0.001
+num_train_epochs: 10
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+adam_epsilon: 0.0000001
+
+# lora settings
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.05
+lora_target_modules:
+  - all
+
+# reporting
+logging_strategy: steps
+logging_first_step: true
+logging_steps: 5
+report_to: wandb
+run_name: "gemma-2b-it_LoRa"
+disable_tqdm: false
+
+# hub settings
+push_to_hub: false
+resume_from_checkpoint: false
+
+# performance
+bf16: true
+fp16: false
+torch_compile: false
+ddp_find_unused_parameters: false
