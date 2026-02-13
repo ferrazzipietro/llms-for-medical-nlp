@@ -1,3 +1,6 @@
+# Introduction
+This repository contains the code to replicate the experiments of the paper _"Small LLMs for Medical NLP: a Systematic Analysis of Few-Shot, Constraint Decoding, Fine-Tuning and Continual Pre-Training in Italian"_, P. Ferrazzi, M Franzin, A. Lavelli, and B. Magnini, accepted at the LREC Conference 2026, Palma, Mallorca (Spain).
+
 # Small-LLMs-Medical-NLP
 
 Fine-tune and evaluate LLMs on medical NER, case report forms filling (CRF), relation extraction (RE), medical question answering (QA), adn argument mining across multiple datasets and languages. Training uses Hugging Face Transformers + PEFT (LoRA) with Accelerate/DeepSpeed; evaluation uses vLLM with Outlines for structured JSON outputs.
