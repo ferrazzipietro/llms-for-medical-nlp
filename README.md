@@ -241,4 +241,15 @@ python src/evaluate.py \
 
 ## Citation
 
-After Acceptance
+@inproceedings{ferrazzi-etal-2026-small,
+  title = {Small LLMs for Medical NLP: A Systematic Analysis of Few-Shot, Constraint Decoding, Fine-Tuning and Continual Pre-Training in Italian},
+  author = {Ferrazzi, Pietro and Franzin, Mattia and Lavelli, Alberto and Magnini, Bernardo},
+  booktitle = {Proceedings of the Fifteenth Language Resources and Evaluation Conference (LREC 2026)},
+  month = {May},
+  year = {2026},
+  pages = {2440--2457},
+  address = {Palma, Mallorca, Spain},
+  publisher = {European Language Resources Association (ELRA)},
+  editor = {Piperidis, Stelios and Bel, Núria and van den Heuvel, Henk and Ide, Nancy and Krek, Simon and Toral, Antonio},
+  doi = {10.63317/2c6cyoc8xohu},
+}

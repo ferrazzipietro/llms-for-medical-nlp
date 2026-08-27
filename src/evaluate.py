@@ -300,7 +300,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--use_flash_attention_2",
         type=lambda x: x.lower() == "true",
-        default=True,
+        default=False,
         help="Whether to use flash attention 2",
     )
 
